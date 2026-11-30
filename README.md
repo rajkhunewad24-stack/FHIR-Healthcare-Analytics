@@ -81,4 +81,45 @@ Total	        6,784	6,784	6,784
 
 9. Project Outcome
 
+10. Pipeline Execution Details
+
+Fabric Pipeline: PL_FHIR_Healthcare_Orchestration
+
+The pipeline executes the following activities in sequence:
+
+1. Patient API ingestion
+2. Encounter API ingestion
+3. Observation API ingestion
+4. Condition API ingestion
+5. Patient Dataflow Gen2 transformation
+
+The pipeline uses PySpark notebooks for ingestion, transformation, metadata logging and data loading.
+
+11. Lakehouse Table Relationships
+
+Resource	Bronze Table	Silver Table	Gold Table
+Patient	bronze_patient	silver_patient	gold_patient
+Encounter	bronze_encounter	silver_encounter	gold_encounter
+Observation	bronze_observation	silver_observation	gold_observation
+Condition	bronze_condition	silver_condition	gold_condition
+
+Each resource is processed through the Raw, Bronze, Silver and Gold layers.
+
+12. Final Validation Results
+
+* Total Gold records: 6,784
+* Patient: 1,468
+* Encounter: 401
+* Observation: 4,615
+* Condition: 300
+* Bronze, Silver and Gold record counts were verified as matching.
+* Latest ETL audit entries showed SUCCESS for all four resources.
+* Fabric pipeline execution completed successfully.
+
+13. Known Scope and Future Improvements
+
+* Extend SCD Type 2 implementation to Encounter, Observation and Condition.
+* Organize Raw storage using date-based folders.
+* Explore XML-based ingestion as an optional extension.
+
 Successfully implemented a healthcare analytics data pipeline using Microsoft Fabric, covering API ingestion, incremental processing, data transformation, audit logging, and orchestration.
