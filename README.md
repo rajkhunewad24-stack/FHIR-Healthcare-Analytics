@@ -122,4 +122,17 @@ Each resource is processed through the Raw, Bronze, Silver and Gold layers.
 * Organize Raw storage using date-based folders.
 * Explore XML-based ingestion as an optional extension.
 
+14. Project Architecture
+
+flowchart TD
+    A[HAPI FHIR R4 API] --> B[PySpark Ingestion Notebook]
+    B --> C[Raw Layer - Original JSON]
+    C --> D[Bronze Layer - Delta Tables]
+    D --> E[Silver Layer - Cleaned Data]
+    E --> F[Gold Layer - Analytics Ready]
+    F --> G[Power BI Report]
+    H[Fabric Data Pipeline] --> B
+    H --> I[Dataflow Gen2]
+    B --> J[ETL Metadata and Audit Logs]
+
 Successfully implemented a healthcare analytics data pipeline using Microsoft Fabric, covering API ingestion, incremental processing, data transformation, audit logging, and orchestration.
